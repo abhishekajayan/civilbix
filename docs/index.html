@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civil Engineering Questions and Answers</title>
+<style>
+
+    :root {
+        --bix-green: #5c9624;
+        --bix-green-dark: #497a1b;
+        --bix-green-light: #eef6e6;
+        --bix-border: #e0e0e0;
+        --bix-bg: #f5f5f5;
+        --bix-text: #333333;
+        --bix-muted: #666666;
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        margin: 0;
+        padding: 0;
+        background: var(--bix-bg);
+        color: var(--bix-text);
+    }
+    /* IndiaBIX Top Header */
+    .bix-header {
+        background: #ffffff;
+        border-bottom: 3px solid var(--bix-green);
+        padding: 12px 20px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .bix-header-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+    .bix-logo {
+        font-size: 24px;
+        font-weight: 800;
+        text-decoration: none;
+        letter-spacing: -0.5px;
+    }
+    .bix-logo .india { color: #333333; }
+    .bix-logo .bix { color: var(--bix-green); }
+    .bix-logo .tag {
+        font-size: 12px;
+        font-weight: normal;
+        color: var(--bix-muted);
+        margin-left: 8px;
+    }
+    .bix-container {
+        max-width: 980px;
+        margin: 18px auto;
+        padding: 0 14px;
+    }
+    /* Breadcrumb Bar */
+    .bix-breadcrumb {
+        background: #ffffff;
+        border: 1px solid var(--bix-border);
+        border-radius: 4px;
+        padding: 9px 14px;
+        font-size: 13px;
+        color: var(--bix-muted);
+        margin-bottom: 14px;
+    }
+    .bix-breadcrumb a {
+        color: var(--bix-green-dark);
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .bix-breadcrumb a:hover { text-decoration: underline; }
+
+    /* Toolbar (Search + Quiz Toggle) */
+    .bix-toolbar {
+        background: #ffffff;
+        border: 1px solid var(--bix-border);
+        border-radius: 4px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+    }
+    #searchBox {
+        flex: 1;
+        min-width: 220px;
+        padding: 8px 12px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    #searchBox:focus { outline: none; border-color: var(--bix-green); }
+    .bix-btn {
+        background: var(--bix-green);
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .bix-btn:hover { background: var(--bix-green-dark); }
+
+    /* Section Tabs (Sticky like IndiaBIX section pills) */
+    .section-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        background: #ffffff;
+        border: 1px solid var(--bix-border);
+        border-radius: 4px;
+        padding: 10px 12px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .section-tabs a {
+        text-decoration: none;
+        font-size: 13px;
+        color: var(--bix-green-dark);
+        background: #f9fbf7;
+        border: 1px solid #cde0ba;
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-weight: 600;
+    }
+    .section-tabs a:hover {
+        background: var(--bix-green);
+        color: #ffffff;
+        border-color: var(--bix-green);
+    }
+
+    /* Section Heading */
+    .section-header {
+        background: #ffffff;
+        border: 1px solid var(--bix-border);
+        border-left: 4px solid var(--bix-green);
+        padding: 10px 14px;
+        margin: 24px 0 12px 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #222222;
+        border-radius: 3px;
+    }
+
+    /* IndiaBIX Question Card */
+    .bix-div-container {
+        background: #ffffff;
+        border: 1px solid var(--bix-border);
+        border-radius: 4px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+    }
+    .bix-q-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-size: 15px;
+        color: #111111;
+    }
+    .bix-td-qno {
+        font-weight: 700;
+        color: var(--bix-green-dark);
+        min-width: 28px;
+    }
+    .bix-td-qtxt { flex: 1; }
+
+    /* Options Table matching IndiaBIX circular A/B/C/D badges */
+    .bix-tbl-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-left: 34px;
+        margin-bottom: 14px;
+    }
+    .bix-opt-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+    }
+    .opt-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid #999999;
+        font-size: 12px;
+        font-weight: 700;
+        color: #444444;
+        flex-shrink: 0;
+    }
+    body:not(.quiz-mode) .bix-opt-row.is-correct {
+        background: var(--bix-green-light);
+        border-color: #b7d996;
+    }
+    body:not(.quiz-mode) .bix-opt-row.is-correct .opt-circle {
+        background: var(--bix-green);
+        border-color: var(--bix-green);
+        color: #ffffff;
+    }
+    body:not(.quiz-mode) .bix-opt-row.is-correct .opt-text {
+        font-weight: 700;
+        color: #2c4d0d;
+    }
+
+    /* IndiaBIX Expanded Answer & Explanation Box */
+    .bix-div-answer {
+        margin-left: 34px;
+        background: #fafafa;
+        border: 1px solid #e6e6e6;
+        border-left: 3px solid var(--bix-green);
+        border-radius: 3px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    body.quiz-mode .bix-div-answer { display: none; }
+    .bix-ans-label {
+        font-weight: 700;
+        color: var(--bix-green-dark);
+        margin-bottom: 6px;
+    }
+    .bix-ans-label span { color: #222222; }
+    .bix-exp-heading {
+        font-weight: 700;
+        color: var(--bix-green-dark);
+        margin-top: 8px;
+        margin-bottom: 4px;
+    }
+    .bix-ans-description { color: #333333; }
+
+    /* Bottom Action Bar (Discuss in Forum link like IndiaBIX) */
+    .bix-footer-links {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px dashed #dddddd;
+        display: flex;
+        gap: 16px;
+        font-size: 13px;
+    }
+    .bix-discuss-link {
+        color: var(--bix-green-dark);
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .bix-discuss-link:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; vertical-align: middle; }
+
+    @media (max-width: 600px) {
+        .bix-tbl-options, .bix-div-answer { margin-left: 0; }
+    }
+
+.index-box {
+    background: #ffffff;
+    border: 1px solid var(--bix-border);
+    border-radius: 4px;
+    padding: 18px 20px;
+}
+.index-box h1 {
+    margin: 0 0 14px 0;
+    font-size: 20px;
+    color: var(--bix-green-dark);
+    border-bottom: 1px solid var(--bix-border);
+    padding-bottom: 10px;
+}
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+.topic-item {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid #e5e5e5;
+    border-left: 3px solid var(--bix-green);
+    border-radius: 3px;
+    text-decoration: none;
+    background: #fcfdfc;
+}
+.topic-item:hover {
+    background: var(--bix-green-light);
+    border-color: var(--bix-green);
+}
+.topic-folder {
+    font-weight: 700;
+    color: var(--bix-green-dark);
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+.topic-meta {
+    font-size: 13px;
+    color: var(--bix-muted);
+}
+</style>
+</head>
+<body>
+    <header class="bix-header">
+        <div class="bix-header-inner">
+            <a class="bix-logo" href="index.html">
+                <span class="india">Civil</span><span class="bix">BIX</span>
+                <span class="tag">All-in-One Study Archive</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="bix-container">
+        <div class="bix-breadcrumb">
+            <a href="index.html">Home</a> &raquo; <strong>Civil Engineering</strong>
+        </div>
+
+        <div class="index-box">
+            <h1>Civil Engineering — Topics List</h1>
+            <div class="topic-grid">
+        <a class="topic-item" href="rcc-structures-design.html">
+            <div class="topic-folder">📁 RCC Structures Design</div>
+            <div class="topic-meta">5 Sections &bull; 249 Questions</div>
+        </a>
+        </div>
+        </div>
+    </div>
+</body>
+</html>
